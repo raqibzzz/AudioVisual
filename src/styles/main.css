@@ -1,0 +1,289 @@
+:root {
+  color-scheme: dark;
+  --bg: #030408;
+  --panel: rgba(8, 12, 18, 0.86);
+  --panel-strong: rgba(12, 18, 26, 0.94);
+  --line: rgba(145, 226, 255, 0.22);
+  --fg: #e7f6ff;
+  --muted: #9db8c7;
+  --accent: #4bd0ff;
+  --accent-alt: #ff8b3d;
+  --danger: #ff5f5f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 18% 10%, #0d1622 0%, #05080d 45%, #020306 100%);
+  color: var(--fg);
+  font-family: 'Space Grotesk', 'IBM Plex Sans', 'Segoe UI', sans-serif;
+}
+
+button,
+input,
+select,
+label {
+  font-family: inherit;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(130deg, #0b1218 0%, #05070d 46%, #05080d 100%);
+}
+
+.visual-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.overlay {
+  pointer-events: none;
+  position: absolute;
+  z-index: 10;
+}
+
+.overlay-top-left {
+  top: 16px;
+  left: 16px;
+  min-width: 250px;
+  max-width: min(360px, 48vw);
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(10, 16, 25, 0.88), rgba(7, 11, 18, 0.82));
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.overlay-status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.scene-name {
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.fps-readout {
+  color: var(--muted);
+}
+
+.status-chip {
+  border: 1px solid rgba(255, 140, 61, 0.55);
+  color: #ffd7c0;
+  background: rgba(255, 126, 62, 0.12);
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.audio-meter {
+  width: 100%;
+  height: 8px;
+  border: 1px solid rgba(119, 202, 255, 0.45);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(6, 13, 20, 0.95);
+  margin-bottom: 8px;
+}
+
+.audio-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22a3df 0%, #62f0ff 65%, #ffd65f 100%);
+  transition: width 0.08s linear;
+}
+
+.spectrum-canvas {
+  width: 100%;
+  border: 1px solid rgba(119, 202, 255, 0.22);
+  border-radius: 6px;
+  height: 42px;
+}
+
+.overlay-notice {
+  margin-top: 8px;
+  color: #ffe2c0;
+  font-size: 0.8rem;
+}
+
+.controls-panel {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: min(365px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  z-index: 11;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(155deg, var(--panel-strong), var(--panel));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.panel-toggle {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(75, 208, 255, 0.14), rgba(255, 140, 61, 0.12));
+  color: var(--fg);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel-body {
+  padding: 12px;
+}
+
+.panel-section {
+  border: 1px solid rgba(126, 210, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(4, 8, 14, 0.54);
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.panel-section h3 {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #94e7ff;
+}
+
+.panel-section label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.panel-section select,
+.panel-section input[type='file'],
+.panel-section input[type='range'] {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.panel-section select,
+.panel-section input[type='file'] {
+  color: var(--fg);
+  background: rgba(8, 13, 20, 0.98);
+  border: 1px solid rgba(145, 226, 255, 0.2);
+  border-radius: 7px;
+  padding: 6px;
+}
+
+.panel-section input[type='range'] {
+  accent-color: var(--accent-alt);
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.button-row button,
+.panel-section button {
+  border: 1px solid rgba(145, 226, 255, 0.3);
+  background: linear-gradient(145deg, rgba(19, 32, 45, 0.86), rgba(12, 20, 32, 0.96));
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.button-row button:hover,
+.panel-section button:hover {
+  border-color: rgba(145, 226, 255, 0.5);
+}
+
+button.start-audio {
+  border-color: rgba(99, 246, 143, 0.45);
+  background: linear-gradient(140deg, rgba(20, 48, 33, 0.95), rgba(16, 36, 28, 0.95));
+}
+
+button.stop-audio {
+  border-color: rgba(255, 95, 95, 0.4);
+  background: linear-gradient(140deg, rgba(56, 22, 26, 0.95), rgba(38, 14, 19, 0.95));
+}
+
+button.active {
+  border-color: rgba(255, 188, 126, 0.55);
+  color: #ffd9b8;
+}
+
+.audio-status {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.audio-status.good {
+  color: #9dffb4;
+}
+
+.audio-status.error {
+  color: #ffb0b0;
+}
+
+.shortcut-note {
+  font-size: 0.73rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.show-ui-button {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 12;
+  border: 1px solid rgba(145, 226, 255, 0.3);
+  background: rgba(10, 16, 24, 0.9);
+  color: var(--fg);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .controls-panel {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: 56vh;
+  }
+
+  .overlay-top-left {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
